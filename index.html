@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בדיקת כשרות">
+<meta name="theme-color" content="#23402f">
+<title>בדיקת כשרות</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2e7;--card:#fffdf8;--ink:#2b2418;--mute:#766b58;--brand:#23402f;--brand2:#16291e;--gold:#b8924a;--gold2:#e4cb8f;--line:#e8ddc4;--ok:#2f7040;--warn:#8a5a0a;--bad:#9d2b2b;--serif:'Frank Ruhl Libre','David Libre',David,'Times New Roman',serif}
+@media(prefers-color-scheme:dark){:root{--bg:#121510;--card:#1c211a;--ink:#f1ead9;--mute:#b0a690;--line:#3a3a28;--ok:#8fcf95;--warn:#e8bd62;--bad:#f08c82}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Assistant,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:radial-gradient(120% 90% at 50% 0,#345b43,var(--brand) 45%,var(--brand2));color:#fbf5e6;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 16px 58px;border-bottom:3px solid var(--gold)}
+header svg{width:68px;height:68px;color:var(--gold2)}
+h1,h2,h3,.card b{font-family:var(--serif)}
+h1{font-size:30px;margin:6px 0 2px;font-weight:700}
+header p{margin:0;color:var(--gold2);font-size:15px}
+main{padding:0 14px;max-width:640px;margin:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin:-38px 0 16px;box-shadow:0 12px 30px #2b241820;position:relative}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:11px 12px;background:var(--card);color:var(--ink);min-width:0}
+input,select{width:100%}button{cursor:pointer;font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+#near{background:var(--brand);color:#fbf5e6;border-color:var(--gold)}
+#msg{text-align:center;margin:0 0 12px}
+.card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;font-weight:400;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px #2b241810}
+.icon{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:var(--bg);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--line)}
+.info{flex:1;min-width:0}.card b{font-size:19px;line-height:1.25;display:block}
+.mute{color:var(--mute);font-size:14px;margin-top:3px}
+.st{display:inline-block;font-size:13px;font-weight:700;margin-top:8px;padding:3px 11px;border-radius:99px;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+dialog{border:1px solid var(--gold);border-radius:22px;padding:18px;width:min(620px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0d150fcc}
+h2{font-size:26px;margin:14px 0 2px;text-align:center}#detail>h2+.mute{text-align:center}#detail>.st{display:table;margin-inline:auto}
+h3{font-size:18px;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+h3::before,h3::after{content:"";flex:1;height:1px;background:var(--line)}
+a.btn,button.main{display:block;width:100%;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);margin-top:8px;text-decoration:none;color:var(--ink);font-weight:600}
+a.primary,button.main{background:var(--brand);color:#fbf5e6;border-color:var(--gold)}
+img.cert{width:100%;border-radius:8px;margin-top:12px;border:6px double var(--gold)}
+.res{border-top:1px solid var(--line);padding:10px 0;font-size:14px;overflow-wrap:anywhere}.res a{color:inherit;font-weight:700}
+footer{font-size:12px;color:var(--mute);text-align:center;border-top:1px solid var(--line);padding:16px 4px 30px;margin-top:18px}footer a{color:inherit}footer button{margin-top:10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gal figure{margin:0;min-width:0}
+.gal img{width:100%;height:170px;object-fit:contain;background:var(--bg);border:1px solid var(--gold);border-radius:8px}
+.gal figcaption{font-size:12px;text-align:center;overflow-wrap:anywhere}.gal a{color:var(--mute)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11" stroke-width="1"/><path d="M5 14v11q0 4 4 4t4-4V14M9 14v36M58 50V14q-6 5-6 20h6"/></svg>
+<h1>כשר על השולחן</h1>
+<p>בדיקת כשרות למסעדות ובתי אוכל</p>
+</header>
+<main>
+<div class="panel">
+<div class="row" style="margin:0"><input id="q" type="search" enterkeyhint="search" placeholder="שם המסעדה" style="flex:2"><button id="find">חפש מסעדה</button></div>
+<div class="row"><select id="body" aria-label="גוף כשרות"><option value="">כל הכשרויות</option></select><select id="kind" aria-label="בשרי או חלבי"><option value="">בשרי וחלבי</option><option value="meat">🥩 בשרי</option><option value="dairy">🧀 חלבי</option></select></div>
+<div class="row"><input id="place" type="search" enterkeyhint="search" placeholder="עיר או כתובת" style="flex:2"><button id="go">חפש כאן</button></div>
+<div class="row"><button id="near">📍 המיקום שלי</button><button id="clear" hidden>✕ ביטול מיקום</button></div>
+</div>
+<div id="msg" class="mute">טוען את המאגר…</div>
+<div id="list"></div>
+<footer>נתוני הכשרות: <a href="https://ilaykid.github.io/" target="_blank" rel="noopener">מאגר הכשרות הפתוח לישראל</a>, שנאסף ממועצות דתיות וגופי כשרות. המידע עלול להיות לא מעודכן. הקובע הוא התעודה התלויה בעסק.<br><button id="keyBtn">⚙️ מפתחות לחיפוש תמונות</button></footer>
+</main>
+<dialog id="dlg"><button id="close">✕ סגירה</button><div id="detail"></div></dialog>
+<script>
+const SRC=['https://ilaykid.github.io/data/','https://raw.githubusercontent.com/ilaykid/ilaykid.github.io/main/data/'];
+const $=id=>document.getElementById(id);
+let all=[],revoked=[],pos=null,where='',query='';
+const KINDS={meat:'🥩 בשרי',dairy:'🧀 חלבי'};
+// מעט רשומות מציינות בשרי/חלבי. לכל השאר זו הערכה לפי סוג העסק ושמו.
+function kinds(r){
+  const lv=r.kashrut_levels.join(' ');
+  const said=[/בשרי/.test(lv)&&'meat',/חלבי/.test(lv)&&'dairy'].filter(Boolean);
+  if(said.length)return{k:said,guess:false};
+  if(/פרוו?ה|טבעוני/.test(lv+' '+r.name))return{k:[],guess:false};
+  const meat=r.cuisines.includes('המבורגר ובשרים')||/בשרים|בשרי|בורגר|שווארמה|שוארמה|שיפוד|סטייק|על האש|גריל|קבב/.test(r.name);
+  const dairy=r.cuisines.includes('פיצה ואיטלקי')||r.cuisines.includes('בית קפה')||/חלבי|פיצה|קפה|גלידה/.test(r.name);
+  return{k:meat!==dairy?[meat?'meat':'dairy']:[],guess:true};
+}
+const ICONS={'מאפייה וקונדיטוריה':'🥐','פיצה ואיטלקי':'🍕','בית קפה':'☕','שווארמה ופלאפל':'🥙','המבורגר ובשרים':'🍔','כריכים ושניצל':'🥪','גלידרייה וקינוחים':'🍨','חומוס':'🧆','סושי ואסייתי':'🍣','דגים':'🐟'};
+const icon=r=>ICONS[r.cuisines[0]]||'🍽️';
+const kindText=r=>r._k.k.map(k=>KINDS[k]).join(' / ')+(r._k.k.length&&r._k.guess?' (משוער)':'');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const norm=s=>String(s||'').toLowerCase().replace(/["'׳״\-–.,()]/g,' ').replace(/\s+/g,' ').trim();
+const today=()=>new Date().toLocaleDateString('en-CA');
+const link=(u,t,c='')=>safe(u)?`<a class="btn ${c}" href="${safe(u)}" target="_blank" rel="noopener">${t}</a>`:'';
+const g=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+
+async function get(name){
+  for(const b of SRC){try{const r=await fetch(b+name);if(r.ok)return await r.json()}catch(e){}}
+  throw new Error(name);
+}
+function status(r){
+  if(r.status==='revoked')return['bad','⛔ הכשרות הוסרה'];
+  if(r.status==='expired'||(r.certificate_valid_until&&r.certificate_valid_until<today()))return['bad','⚠️ תוקף התעודה פג'];
+  if(r.status==='active')return['ok','✔ רשום ככשר בתוקף'];
+  return['warn','? תוקף לא ידוע, צריך לבדוק'];
+}
+function km(r){
+  if(!pos||!r.lat||!r.lon)return null;
+  const R=Math.PI/180,a=Math.sin((r.lat-pos.lat)*R/2)**2+Math.cos(pos.lat*R)*Math.cos(r.lat*R)*Math.sin((r.lon-pos.lon)*R/2)**2;
+  return 12742*Math.asin(Math.sqrt(a));
+}
+const dist=d=>d==null?'':d<1?` · ${Math.round(d*1000)} מ׳`:` · ${d.toFixed(1)} ק״מ`;
+
+function render(){
+  const words=norm(query).split(' ').filter(Boolean),body=$('body').value,kind=$('kind').value;
+  let rows=all.filter(r=>(!body||r.kashrut_bodies.includes(body))&&(!kind||r._k.k.includes(kind))&&words.every(w=>r._s.includes(w))).map(r=>[r,km(r)]);
+  if(pos)rows.sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
+  const idle=!pos&&!words.length&&!body&&!kind;
+  if(idle)rows=[];
+  $('msg').textContent=idle?'בחרו מיקום, סוג, או חפשו מסעדה.':(rows.length?`${rows.length} תוצאות`:'לא נמצא במאגר. זה לא אומר שהמקום לא כשר.')+(pos?` · ממוין לפי מרחק: ${where}`:'');
+  $('clear').hidden=!pos;
+  $('list').innerHTML=rows.slice(0,60).map(([r,d])=>{const[c,t]=status(r);return`<button class="card" data-id="${esc(r.master_id)}"><span class="icon" aria-hidden="true">${icon(r)}</span><span class="info"><b>${esc(r.name)}</b><div class="mute">${esc([r.address,r.city].filter(Boolean).join(', '))}${dist(d)}</div><div class="mute">${esc(r.kashrut_bodies.join(' · '))}</div><div class="mute">${kindText(r)}</div><div class="st ${c}">${t}</div></span></button>`}).join('');
+}
+
+function open_(r){
+  const[c,t]=status(r),full=r.name+' '+r.city;
+  const photo=r.physical_certificate_url,generic=decodeURI(photo||'').includes('כשרותבתוקף');
+  const rev=revoked.find(x=>x.city&&norm(x.city)===norm(r.city)&&norm(x.name)===norm(r.name));
+  const certName={digital_cert:'📄 לתעודה הדיגיטלית הרשמית',official_pdf:'📄 לתעודה (PDF)',physical_photo:'🖼️ לתמונה בגודל מלא',listing_page:'🔗 לדף העסק אצל גוף הכשרות'}[r.certificate_kind]||'🔗 למקור';
+  $('detail').innerHTML=`<h2>${esc(r.name)}</h2><div class="mute">${esc([r.address,r.city].filter(Boolean).join(', '))}</div>
+  <div class="st ${c}">${t}</div>
+  ${rev?`<div class="st bad">⛔ עסק בשם זה מופיע ברשימת הסרות הכשרות. בדקו את המקור.</div>${link(rev.certificate_url,'להודעת ההסרה')}`:''}
+  <h3>כשרות</h3><div>${esc(r.kashrut_bodies.join(' · '))}</div><div class="mute">${esc(r.kashrut_levels.join(' · '))}</div>
+  ${kindText(r)?`<div>${kindText(r)}</div>`:''}
+  ${r.certificate_valid_until?`<div class="mute">בתוקף עד ${esc(r.certificate_valid_until.split('-').reverse().join('/'))}</div>`:''}
+  ${safe(photo)&&!generic?`<img class="cert" src="${safe(photo)}" alt="צילום תעודת כשרות">`:''}
+  ${link(r.certificate_url,certName,'primary')}
+  <h3>מה נמצא ברשת</h3><div id="web"></div>
+  <h3>ביקורות וניווט</h3>
+  ${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(full)+(r.google_place_id?'&query_place_id='+encodeURIComponent(r.google_place_id):''),'⭐ ביקורות בגוגל')}
+  ${r.lat&&r.lon?link(`https://waze.com/ul?ll=${+r.lat},${+r.lon}&navigate=yes`,'🚗 ניווט ב-Waze'):''}
+  ${r.phone?`<a class="btn" href="tel:${esc(String(r.phone).replace(/[^\d+*]/g,''))}">📞 ${esc(r.phone)}</a>`:''}
+`;
+  $('dlg').showModal();$('dlg').scrollTop=0;
+  autoSearch(full,$('web'),r);
+}
+
+function store(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+const hasKey=()=>store('serper')||store('tavily');
+function askKeys(){
+  for(const[id,text] of[['serper','מפתח Serper (תמונות ישירות מגוגל). אפשר להשאיר ריק:'],['tavily','מפתח Tavily (משלוחה, וולט, אתר המסעדה וביקורות). אפשר להשאיר ריק:']]){
+    const k=prompt(text+'\nנשמר רק במכשיר הזה.',store(id));
+    if(k!==null)try{localStorage.setItem(id,k.trim())}catch(e){}
+  }
+}
+async function tavily(path,key,body){
+  const r=await fetch('https://api.tavily.com/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(body)});
+  if(!r.ok)throw r.status;
+  return r.json();
+}
+const CERT=/כשר|תעוד|הכשר|בד["״]?ץ|kosher|kashrut|kashrus|hechsher|certificat|teuda|badatz|rabb?anut/i;
+function decode(u){try{return decodeURIComponent(u)}catch(e){return u}}
+const CERT_PIC=/תעוד[תה][ _\-]*(ה)?(כשר|הכשר)|תעוד[תה]|הכשר|kashrut|kashrus|hechsher|teuda|teudat|kosher[ _\-]*cert|certificate[^.]{0,30}kosher|kosher[^.]{0,30}certificate/i;
+const GENERIC=new Set('מסעדה מסעדת בית קפה פיצה פיצריה בורגר המבורגר שווארמה שוארמה פלאפל חומוס חומוסיה סושי גריל מאפה מאפיה מאפיית קונדיטוריה גלידה גלידריה אוכל בשרים בשרי חלבי כשר סניף של על the cafe pizza burger'.split(' '));
+// כל תמונה חייבת להזכיר גם תעודה וגם את שם המסעדה. ברשתות עם כמה סניפים גם את העיר או הרחוב.
+function isOurs(r,about,pageTitle){
+  if(!CERT_PIC.test(about))return false;
+  const text=norm(about+' '+pageTitle),city=norm(r.city);
+  const parts=String(r.name).split(/\s[–\-|]\s/).map(norm).filter(x=>x&&x!==city);
+  const named=parts.find(part=>{
+    const own=part.split(' ').filter(w=>w.length>1&&!GENERIC.has(w)&&!city.split(' ').includes(w));
+    const words=own.length?[own[0]]:[part];
+    return words.every(w=>text.includes(w));
+  });
+  if(!named)return false;
+  const brand=norm(r.name).split(' ')[0];
+  const chain=r.city&&all.filter(x=>norm(x.name).split(' ')[0]===brand).length>1;
+  const street=norm(r.address).replace(/[0-9\/]/g,'').trim();
+  return !chain||text.includes(city)||(street.length>2&&text.includes(street));
+}
+function addImages(map,r,list,page,pageTitle){
+  for(const x of list||[]){
+    const url=typeof x==='string'?x:x&&x.url;
+    if(!safe(url)||/\.svg(\?|$)|logo|sprite|avatar/i.test(url))continue;
+    if(isOurs(r,decode(url)+' '+((x&&x.description)||''),pageTitle||''))map.set(url,{url,page:page||''});
+  }
+}
+const figure=i=>`<figure><a href="${safe(i.url)}" target="_blank" rel="noopener"><img src="${safe(i.url)}" alt="תמונה מהרשת" loading="lazy" referrerpolicy="no-referrer"></a>${safe(i.page)?`<figcaption><a href="${safe(i.page)}" target="_blank" rel="noopener">${esc(new URL(i.page).hostname.replace('www.',''))}</a></figcaption>`:''}</figure>`;
+
+const WEEK=7*864e5;
+const results=items=>items.map(x=>{
+  const txt=String(x.content||''),i=txt.search(/כשר|בד["״]ץ|מהדרין|kosher/i),from=Math.max(0,i-60);
+  return`<div class="res"><a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><div>${esc(txt.slice(from,from+220))}</div></div>`}).join('')||'<div class="mute">לא נמצא</div>';
+const failed=(who,e)=>`<div class="bad">החיפוש ב-${who} נכשל${typeof e==='number'?' (שגיאה '+e+')':''}. בדקו את המפתח או את המכסה.</div>`;
+// תוצאות נשמרות לשבוע, כדי שפתיחה חוזרת לא תעלה קרדיטים
+function cached(id){try{const c=JSON.parse(localStorage.getItem(id));if(c&&Date.now()-c.t<WEEK)return c.html}catch(e){}return''}
+function keep(id,html){try{localStorage.setItem(id,JSON.stringify({t:Date.now(),html}))}catch(e){}}
+
+function autoSearch(name,out,r){
+  if(hasKey())return scan(name,out,r);
+  out.innerHTML=`<div class="mute">כדי שהאפליקציה תחפש לבד תעודה וביקורות, צריך להזין מפתח פעם אחת.</div><button class="main">להפעיל חיפוש אוטומטי</button>${link(g(name+' תעודת כשרות'),'בינתיים: לחפש בגוגל')}`;
+  out.querySelector('button').onclick=()=>{askKeys();if(hasKey())scan(name,out,r)};
+}
+async function scan(name,out,place){
+  const sk=store('serper'),tk=store('tavily'),id='scan3:'+!!sk+!!tk+':'+name;
+  const saved=cached(id);
+  if(saved){out.innerHTML=saved;return}
+  out.innerHTML='<div class="mute">⏳ מחפש בכל המקורות… זה יכול לקחת חצי דקה.</div>';
+  const images=new Map(),found=[[],[]],errors=[];
+  let reviews=[];
+  const jobs=[];
+  const run=(who,job)=>jobs.push(job().catch(e=>errors.push(failed(who,e))));
+  if(sk)run('Serper',async()=>{
+    const r=await fetch('https://google.serper.dev/images',{method:'POST',headers:{'Content-Type':'application/json','X-API-KEY':sk},body:JSON.stringify({q:name+' תעודת כשרות',gl:'il',hl:'iw'})});
+    if(!r.ok)throw r.status;
+    for(const x of(await r.json()).images||[])addImages(images,place,[{url:x.imageUrl,description:x.title}],x.link,'');
+  });
+  if(tk){
+    [{query:name+' כשרות',include_domains:['mishloha.co.il','wolt.com','10bis.co.il']},{query:name+' תעודת כשרות'}].forEach((body,n)=>run('Tavily',async()=>{
+      const data=await tavily('search',tk,{...body,max_results:5,include_images:true,include_image_descriptions:true});
+      found[n]=data.results||[];
+      found[n].forEach(x=>addImages(images,place,x.images,x.url,x.title));
+      addImages(images,place,data.images,'','');
+    }));
+    run('Tavily',async()=>{reviews=(await tavily('search',tk,{query:name+' מסעדה ביקורות',max_results:5})).results||[]});
+  }
+  await Promise.all(jobs);
+  const items=[...new Map(found.flat().map(x=>[x.url,x])).values()];
+  const pages=items.map(x=>x.url).filter(u=>safe(u)).slice(0,10);
+  if(pages.length){
+    try{
+      const data=await tavily('extract',tk,{urls:pages,include_images:true,extract_depth:'basic'});
+      (data.results||[]).forEach(x=>addImages(images,place,x.images,x.url,(items.find(i=>i.url===x.url)||{}).title));
+    }catch(e){}
+  }
+  const certs=[...images.values()].slice(0,4);
+  const html=[...new Set(errors)].join('')
+    +(certs.length?`<h3>תעודת כשרות</h3><div class="gal">${certs.map(figure).join('')}</div>`:'')
+    +(tk?`<h3>מה כתוב על הכשרות</h3>${results(items)}<h3>ביקורות</h3>${results(reviews)}`:'')
+    +'<div class="mute">תוצאות מהרשת, לא מאומתות. בדקו שם, כתובת ותאריך תוקף.</div>';
+  out.innerHTML=html;
+  if(!errors.length)keep(id,html);
+}
+// התמונות שלא נטענות מוסרות (גם כשהתוצאה נטענת מהזיכרון)
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.closest('figure')?.remove()},true);
+
+$('find').onclick=searchName;$('q').onkeydown=e=>{if(e.key==='Enter')searchName()};$('q').oninput=()=>{if(!$('q').value){query='';render()}};$('body').onchange=render;$('kind').onchange=render;$('keyBtn').onclick=askKeys;
+$('list').onclick=e=>{const c=e.target.closest('.card');if(c)open_(all.find(r=>r.master_id===c.dataset.id))};
+$('close').onclick=()=>$('dlg').close();
+function searchName(){
+  if(!all.length){$('msg').textContent='המאגר עדיין נטען, נסו שוב בעוד רגע.';return}
+  query=$('q').value.trim();$('q').blur();render();
+  if(!query)return;
+  const words=norm(query).split(' '),matches=all.filter(r=>words.every(w=>r._s.includes(w)));
+  if(matches.length===1)return open_(matches[0]);
+  if(matches.length){$('msg').scrollIntoView({behavior:'smooth'});return}
+  // לא במאגר: מחפשים ישר ברשת
+  $('detail').innerHTML=`<h2>${esc(query)}</h2><div class="mute">לא נמצא במאגר הרשמי.</div><div id="web"></div>`;
+  $('dlg').showModal();
+  autoSearch(query,$('web'),{name:query,city:'',address:''});
+}
+$('near').onclick=()=>{
+  if(!navigator.geolocation){$('msg').textContent='המכשיר לא תומך באיתור מיקום';return}
+  $('msg').textContent='מאתר מיקום…';
+  navigator.geolocation.getCurrentPosition(async p=>{
+      pos={lat:p.coords.latitude,lon:p.coords.longitude};where='המיקום שלך';render();
+      const here=pos,text=await addressOf(here);
+      if(text&&pos===here){$('place').value=text;where=text;render()}
+    },
+    ()=>{$('msg').textContent='לא התקבל מיקום. אשרו גישה למיקום בהגדרות הדפדפן.'},{enableHighAccuracy:true,timeout:15000});
+};
+async function addressOf(at){
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&accept-language=he&lat=${at.lat}&lon=${at.lon}`);
+    const a=(await r.json()).address||{};
+    const text=[[a.road,a.house_number].filter(Boolean).join(' '),a.city||a.town||a.village].filter(Boolean).join(', ');
+    if(text)return text;
+  }catch(e){}
+  const near=all.filter(r=>r.lat&&r.lon).sort((x,y)=>km(x)-km(y))[0];
+  return near?near.city:'';
+}
+async function setPlace(){
+  const text=$('place').value.trim();if(!text)return;
+  $('place').blur();$('msg').textContent='מחפש את המקום…';
+  let found=null;
+  try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&accept-language=he&q='+encodeURIComponent(text));
+    const x=(await r.json())[0];
+    if(x)found={lat:+x.lat,lon:+x.lon};
+  }catch(e){}
+  if(!found){ // גיבוי: ממוצע מיקומי העסקים בעיר או ברחוב
+    const w=norm(text).split(' '),m=all.filter(r=>r.lat&&r.lon&&w.every(x=>norm(r.address+' '+r.city).includes(x)));
+    if(m.length)found={lat:m.reduce((t,r)=>t+r.lat,0)/m.length,lon:m.reduce((t,r)=>t+r.lon,0)/m.length};
+  }
+  if(!found){$('msg').textContent='המקום לא נמצא. נסו עיר או "רחוב, עיר".';return}
+  pos=found;where=text;render();
+}
+$('go').onclick=setPlace;
+$('place').onkeydown=e=>{if(e.key==='Enter')setPlace()};
+$('clear').onclick=()=>{pos=null;$('place').value='';render()};
+(async()=>{
+  try{
+    all=await get('restaurants.min.json');
+    all.forEach(r=>{r._s=norm([r.name,r.city,r.address].join(' '));r._k=kinds(r)});
+    const count={};all.forEach(r=>r.kashrut_bodies.forEach(b=>count[b]=(count[b]||0)+1));
+    Object.keys(count).sort((a,b)=>count[b]-count[a]).forEach(b=>$('body').add(new Option(b,b)));
+    render();
+    get('revocations.min.json').then(x=>revoked=x).catch(()=>{});
+  }catch(e){$('msg').textContent='טעינת המאגר נכשלה. בדקו את החיבור ורעננו.'}
+})();
+</script>
+</body>
+</html>
